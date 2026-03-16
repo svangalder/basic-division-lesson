@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Division Lesson — 3rd Grade</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:#faf7f4;color:#4a3728;min-height:100vh}
+
+/* Progress bar */
+.progress-bar{display:flex;background:#fff;border-bottom:2px solid #e8ddd4;padding:10px 16px;gap:6px;flex-wrap:wrap;align-items:center;position:sticky;top:0;z-index:100}
+.progress-dot{width:36px;height:36px;border-radius:50%;background:#e8ddd4;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#a08060;cursor:pointer;transition:all .2s}
+.progress-dot.active{background:#b5642a;color:#fff;transform:scale(1.15)}
+.progress-dot.completed{background:#27ae60;color:#fff}
+.progress-label{font-size:12px;color:#7a5c3e;font-weight:600;margin-left:6px}
+
+/* Activity container */
+.activity{display:none;max-width:800px;margin:0 auto;padding:24px 20px 40px}
+.activity.visible{display:block}
+.activity-title{text-align:center;margin-bottom:8px}
+.activity-title h2{font-size:28px;color:#b5642a;margin-bottom:4px}
+.activity-title .ican{font-size:15px;color:#7a5c3e;font-style:italic}
+
+/* Step area */
+.step{display:none;animation:fadeIn .4s}
+.step.visible{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Common elements */
+.prompt{font-size:20px;color:#4a3728;text-align:center;margin:18px 0;line-height:1.5}
+.prompt strong{color:#b5642a}
+.sub-prompt{font-size:16px;color:#6b5240;text-align:center;margin:10px 0}
+
+.answer-input{display:inline-block;width:70px;padding:8px;border:2px solid #e0d0c0;border-radius:10px;font-size:22px;font-weight:700;text-align:center;color:#4a3728;background:#fff;font-family:inherit;-moz-appearance:textfield}
+.answer-input::-webkit-outer-spin-button,.answer-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.answer-input:focus{outline:none;border-color:#b5642a}
+.answer-input.correct{border-color:#27ae60;background:#eafaf1}
+.answer-input.wrong{border-color:#e74c3c;background:#fdecea}
+
+.btn{display:inline-block;padding:12px 28px;background:#b5642a;color:#fff;border:none;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;transition:all .15s;font-family:inherit}
+.btn:hover{background:#9a5423}
+.btn:active{transform:scale(.97)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-sm{padding:8px 18px;font-size:14px;border-radius:8px}
+.btn-green{background:#27ae60}.btn-green:hover{background:#219a52}
+.btn-outline{background:#fff;color:#b5642a;border:2px solid #b5642a}.btn-outline:hover{background:#fff3eb}
+.btn-choice{display:block;width:100%;max-width:400px;margin:8px auto;padding:14px 20px;background:#fff;border:2px solid #e0d0c0;border-radius:12px;font-size:17px;font-weight:600;color:#4a3728;cursor:pointer;transition:all .15s;text-align:left}
+.btn-choice:hover{border-color:#b5642a;background:#fff8f3}
+.btn-choice.selected{border-color:#27ae60;background:#eafaf1;color:#27ae60}
+.btn-choice.wrong-choice{border-color:#e74c3c;background:#fdecea}
+
+.nav-row{display:flex;justify-content:space-between;margin-top:30px;gap:12px}
+
+.equation-box{text-align:center;font-size:32px;font-weight:700;color:#b5642a;background:#fff3eb;padding:14px 24px;border-radius:14px;border:2px solid #e8ddd4;margin:16px auto;display:inline-block}
+
+.feedback{text-align:center;font-size:18px;font-weight:600;margin:12px 0;min-height:28px}
+.feedback.correct{color:#27ae60}
+.feedback.wrong{color:#e74c3c}
+.feedback.hint{color:#d68910}
+
+/* Cookie / manipulative area */
+.manip-area{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;margin:20px 0;min-height:120px}
+.plate{width:160px;min-height:140px;background:#fff;border:3px solid #e0d0c0;border-radius:50%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:20px;transition:all .2s}
+.plate.highlight{border-color:#b5642a;background:#fff8f3}
+.plate-label{text-align:center;font-size:14px;font-weight:600;color:#7a5c3e;margin-top:6px}
+
+.cookie-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0;min-height:50px}
+.cookie{font-size:36px;cursor:grab;transition:transform .15s;user-select:none}
+.cookie:hover{transform:scale(1.15)}
+.cookie.on-plate{cursor:default;font-size:30px}
+
+/* Equal groups drawing area */
+.groups-area{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;margin:20px 0}
+.group-circle{width:120px;height:120px;border:3px solid #b5642a;border-radius:50%;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:6px;padding:12px;cursor:pointer;background:#fff;transition:all .2s}
+.group-circle:hover{background:#fff8f3}
+.dot{width:18px;height:18px;background:#e74c3c;border-radius:50%;transition:all .2s}
+
+/* Array area */
+.array-grid{display:inline-grid;gap:4px;margin:16px auto;justify-content:center}
+.array-cell{width:32px;height:32px;background:#3498db;border-radius:4px;transition:all .2s}
+.array-cell.empty{background:#e8ddd4}
+.array-cell.highlight{background:#f39c12;transform:scale(1.1)}
+
+/* Number line */
+.number-line{display:flex;align-items:flex-end;justify-content:center;gap:0;margin:20px 0;overflow-x:auto;padding:10px}
+.nl-tick{display:flex;flex-direction:column;align-items:center;width:40px}
+.nl-num{font-size:14px;font-weight:600;color:#999;transition:all .3s}
+.nl-num.active{color:#b5642a;font-size:18px;font-weight:700}
+.nl-line{width:2px;height:16px;background:#ccc;margin-bottom:4px}
+.nl-num.active + .nl-line,.nl-line.active{background:#b5642a;height:24px}
+.nl-jump{position:absolute;color:#b5642a;font-weight:700;font-size:13px}
+
+/* Tape diagram */
+.tape-wrap{max-width:500px;margin:16px auto}
+.tape{display:flex;height:60px;border:3px solid #333;background:#fff;border-radius:2px}
+.tape-seg{flex:1;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#333;border-right:2px solid #333;transition:all .3s}
+.tape-seg:last-child{border-right:none}
+.tape-total{text-align:center;font-size:28px;font-weight:700;color:#333;margin-top:10px}
+.tape-bracket{display:block;margin:0 auto}
+
+/* Confetti */
+.confetti-container{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999;overflow:hidden}
+.confetti-piece{position:absolute;top:-20px;width:10px;height:10px;border-radius:2px;animation:confettiFall 2.5s ease-out forwards}
+@keyframes confettiFall{0%{transform:translateY(0) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+/* Dot tray for drag */
+.dot-tray{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px auto;padding:14px;background:#fff;border:2px dashed #e0d0c0;border-radius:14px;max-width:400px;min-height:50px}
+.drag-dot{width:24px;height:24px;background:#e74c3c;border-radius:50%;cursor:grab;transition:transform .15s,opacity .15s;user-select:none}
+.drag-dot:hover{transform:scale(1.2)}
+.drag-dot.dragging{opacity:.5;cursor:grabbing}
+.group-circle.drop-hover{background:#fff3eb;border-color:#e67e22;border-style:dashed}
+
+/* Dropdown select */
+.dropdown-select{padding:9px 14px;border:2px solid #e0d0c0;border-radius:10px;font-size:18px;font-weight:600;color:#4a3728;background:#faf7f4;cursor:pointer;font-family:inherit;min-width:100px}
+.dropdown-select:focus{outline:none;border-color:#b5642a}
+
+.center{text-align:center}
+.mt1{margin-top:10px}.mt2{margin-top:20px}.mt3{margin-top:30px}
+.mb1{margin-bottom:10px}.mb2{margin-bottom:20px}
+</style>
+</head>
+<body>
+
+<!-- Progress Bar -->
+<div class="progress-bar" id="progressBar">
+  <div class="progress-dot active" data-act="0" onclick="goToActivity(0)">1</div>
+  <div class="progress-dot" data-act="1" onclick="goToActivity(1)">2</div>
+  <div class="progress-dot" data-act="2" onclick="goToActivity(2)">3</div>
+  <div class="progress-dot" data-act="3" onclick="goToActivity(3)">4</div>
+  <div class="progress-dot" data-act="4" onclick="goToActivity(4)">5</div>
+  <div class="progress-dot" data-act="5" onclick="goToActivity(5)">6</div>
+  <span class="progress-label" id="progressLabel">Activity 1: Sharing Cookies</span>
+</div>
+
+<!-- ============ ACTIVITY 1: Sharing Cookies ============ -->
+<div class="activity visible" id="act0">
+  <div class="activity-title">
+    <h2>🍪 Sharing Cookies</h2>
+    <div class="ican">I can use a strategy to divide.</div>
+  </div>
+
+  <!-- Step 1: Share 8 cookies between 2 plates -->
+  <div class="step visible" id="act0-s0">
+    <p class="prompt">You have <strong>8 cookies</strong>. Share them equally between <strong>2 plates</strong>!</p>
+    <p class="sub-prompt">Click a cookie, then click a plate to place it.</p>
+    <div class="cookie-tray" id="cookieTray1"></div>
+    <div class="manip-area">
+      <div>
+        <div class="plate" id="plate1a" onclick="placeCookie(0,'a')"></div>
+        <div class="plate-label">Plate 1</div>
+      </div>
+      <div>
+        <div class="plate" id="plate1b" onclick="placeCookie(0,'b')"></div>
+        <div class="plate-label">Plate 2</div>
+      </div>
+    </div>
+    <div class="feedback" id="cookieFb1"></div>
+    <div class="center" id="cookieNext1" style="display:none">
+      <button class="btn" onclick="showStep(0,1)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Step 2: Questions about sharing -->
+  <div class="step" id="act0-s1">
+    <p class="prompt">Great job sharing! Now answer these questions:</p>
+    <div class="manip-area" id="platesSnapshot">
+      <div>
+        <div class="plate" id="plate1aSnap" style="pointer-events:none"></div>
+        <div class="plate-label">Plate 1</div>
+      </div>
+      <div>
+        <div class="plate" id="plate1bSnap" style="pointer-events:none"></div>
+        <div class="plate-label">Plate 2</div>
+      </div>
+    </div>
+    <div class="center mt2">
+      <p class="sub-prompt">What is the total number of cookies?</p>
+      <input class="answer-input" id="a0q1" type="number" min="0" maxlength="3">
+      <button class="btn btn-sm" onclick="checkAns('a0q1',8,'a0fb1')">Check</button>
+      <div class="feedback" id="a0fb1"></div>
+    </div>
+    <div class="center mt2">
+      <p class="sub-prompt">How many equal groups of cookies are there?</p>
+      <input class="answer-input" id="a0q2" type="number" min="0">
+      <button class="btn btn-sm" onclick="checkAns('a0q2',2,'a0fb2')">Check</button>
+      <div class="feedback" id="a0fb2"></div>
+    </div>
+    <div class="center mt2">
+      <p class="sub-prompt">How many cookies are in each equal group?</p>
+      <input class="answer-input" id="a0q3" type="number" min="0">
+      <button class="btn btn-sm" onclick="checkAns('a0q3',4,'a0fb3')">Check</button>
+      <div class="feedback" id="a0fb3"></div>
+    </div>
+    <div class="center mt2" id="act0eq" style="display:none">
+      <div class="equation-box">8 ÷ 2 = 4</div>
+      <p class="sub-prompt mt1">We equally shared or divided 8 cookies between 2 plates.</p>
+    </div>
+    <div class="center mt2" id="act0s1next" style="display:none">
+      <button class="btn" onclick="showStep(0,2)">Next →</button>
+    </div>
+  </div>
+
+  <!-- Step 3: What was unknown? -->
+  <div class="step" id="act0-s2">
+    <p class="prompt">What was unknown when we shared the cookies?</p>
+    <div class="center mt2">
+      <button class="btn-choice" onclick="pickChoice(this,true,'act0s2fb')">The number of cookies on each plate (size of each group)</button>
+      <button class="btn-choice" onclick="pickChoice(this,false,'act0s2fb')">The number of plates (number of groups)</button>
+    </div>
+    <div class="feedback" id="act0s2fb"></div>
+    <div class="center mt2" id="act0s2next" style="display:none">
+      <p class="sub-prompt">Sometimes the unknown is the <strong>number in each group</strong>, and sometimes it's the <strong>number of groups</strong>. You'll explore both types!</p>
+      <button class="btn mt2" onclick="completeActivity(0)">Continue to Activity 2 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY 2: Draw Equal Groups ============ -->
+<div class="activity" id="act1">
+  <div class="activity-title">
+    <h2>⭕ Draw Equal Groups</h2>
+    <div class="ican">I can use a strategy to divide.</div>
+  </div>
+
+  <div class="step visible" id="act1-s0">
+    <p class="prompt">Solve: <strong>15 ÷ 3 = ?</strong></p>
+    <p class="sub-prompt">Drag the dots into the circles. Share them equally!</p>
+    <div class="dot-tray" id="dotTray1"></div>
+    <div class="groups-area" id="groups1"></div>
+    <div class="center mt1">
+      <button class="btn btn-sm btn-outline" onclick="resetGroups(0)">Start Over</button>
+      <button class="btn btn-sm" onclick="checkGroups(0)">Check My Groups</button>
+    </div>
+    <div class="feedback" id="grpFb1"></div>
+    <div class="center" id="grpNext1" style="display:none">
+      <div class="equation-box">15 ÷ 3 = 5</div>
+      <p class="sub-prompt">Skip count to check: 5, 10, 15 ✓</p>
+      <button class="btn mt2" onclick="showStep(1,1)">Next Problem →</button>
+    </div>
+  </div>
+
+  <div class="step" id="act1-s1">
+    <p class="prompt">Solve: <strong>12 ÷ 4 = ?</strong></p>
+    <p class="sub-prompt">Drag the dots into the circles equally!</p>
+    <div class="dot-tray" id="dotTray2"></div>
+    <div class="groups-area" id="groups2"></div>
+    <div class="center mt1">
+      <button class="btn btn-sm btn-outline" onclick="resetGroups(1)">Start Over</button>
+      <button class="btn btn-sm" onclick="checkGroups(1)">Check My Groups</button>
+    </div>
+    <div class="feedback" id="grpFb2"></div>
+    <div class="center" id="grpNext2" style="display:none">
+      <div class="equation-box">12 ÷ 4 = 3</div>
+      <p class="sub-prompt">Skip count: 3, 6, 9, 12 ✓</p>
+      <button class="btn mt2" onclick="showStep(1,2)">Next Problem →</button>
+    </div>
+  </div>
+
+  <div class="step" id="act1-s2">
+    <p class="prompt">Solve: <strong>20 ÷ 5 = ?</strong></p>
+    <p class="sub-prompt">Drag the dots into the circles equally!</p>
+    <div class="dot-tray" id="dotTray3"></div>
+    <div class="groups-area" id="groups3"></div>
+    <div class="center mt1">
+      <button class="btn btn-sm btn-outline" onclick="resetGroups(2)">Start Over</button>
+      <button class="btn btn-sm" onclick="checkGroups(2)">Check My Groups</button>
+    </div>
+    <div class="feedback" id="grpFb3"></div>
+    <div class="center" id="grpNext3" style="display:none">
+      <div class="equation-box">20 ÷ 5 = 4</div>
+      <p class="sub-prompt">Skip count: 4, 8, 12, 16, 20 ✓</p>
+      <button class="btn mt2" onclick="completeActivity(1)">Continue to Activity 3 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY 3: Build an Array ============ -->
+<div class="activity" id="act2">
+  <div class="activity-title">
+    <h2>🟦 Build an Array</h2>
+    <div class="ican">I can use a strategy to divide.</div>
+  </div>
+
+  <div class="step visible" id="act2-s0">
+    <p class="prompt">Solve: <strong>20 ÷ 5 = ?</strong></p>
+    <p class="sub-prompt">Step 1: How many should go in each row?</p>
+    <div class="center mt1">
+      <label class="sub-prompt">In each row, put </label>
+      <select class="dropdown-select" id="arr1perRow">
+        <option value="">choose...</option>
+        <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+        <option value="8">8</option><option value="9">9</option><option value="10">10</option>
+      </select>
+      <label class="sub-prompt"> cubes</label>
+      <button class="btn btn-sm" onclick="startBuildArray(0)">Build It</button>
+    </div>
+    <div class="feedback" id="arrFb1a"></div>
+    <div id="arr1buildArea" style="display:none">
+      <div class="center mt2">
+        <div id="array1" class="array-grid"></div>
+      </div>
+      <div class="center mt2">
+        <button class="btn btn-sm" id="addRow1" onclick="addArrayRow(0)">Add Another Row</button>
+      </div>
+      <div class="feedback" id="arrFb1"></div>
+    </div>
+    <div class="center" id="arrNext1" style="display:none">
+      <p class="sub-prompt mt1">Now, how many rows did you make?</p>
+      <div class="center">
+        <input class="answer-input" id="arrRowAns1" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('arrRowAns1',4,'arrRowFb1');document.getElementById('arrDone1').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="arrRowFb1"></div>
+      <div id="arrDone1" style="display:none" class="mt2">
+        <p class="sub-prompt">You made <strong>4 rows</strong> of 5. The number of rows is the quotient!</p>
+        <div class="equation-box">20 ÷ 5 = 4</div>
+        <button class="btn mt2" onclick="showStep(2,1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="act2-s1">
+    <p class="prompt">Sam has <strong>15 stickers</strong>. He divides them into <strong>3 equal rows</strong>. How many in each row?</p>
+    <p class="sub-prompt">Step 1: How many stickers should go in each row?</p>
+    <div class="center mt1">
+      <label class="sub-prompt">In each row, put </label>
+      <select class="dropdown-select" id="arr2perRow">
+        <option value="">choose...</option>
+        <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+        <option value="8">8</option><option value="9">9</option><option value="10">10</option>
+      </select>
+      <label class="sub-prompt"> stickers</label>
+      <button class="btn btn-sm" onclick="startBuildArray(1)">Build It</button>
+    </div>
+    <div class="feedback" id="arrFb2a"></div>
+    <div id="arr2buildArea" style="display:none">
+      <div class="center mt2">
+        <div id="array2" class="array-grid"></div>
+      </div>
+      <div class="feedback" id="arrFb2"></div>
+    </div>
+    <div class="center" id="arrNext2" style="display:none">
+      <p class="sub-prompt">Write the equation:</p>
+      <div class="center">
+        <span style="font-size:24px;font-weight:700">15 ÷ 3 = </span>
+        <input class="answer-input" id="arrAns2" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('arrAns2',5,'arrFb2b');document.getElementById('arrDone2').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="arrFb2b"></div>
+      <div id="arrDone2" style="display:none" class="mt2">
+        <div class="equation-box">15 ÷ 3 = 5</div>
+        <button class="btn mt2" onclick="completeActivity(2)">Continue to Activity 4 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY 4: Draw Arrays ============ -->
+<div class="activity" id="act3">
+  <div class="activity-title">
+    <h2>📐 Draw Arrays</h2>
+    <div class="ican">I can use a strategy to divide.</div>
+  </div>
+
+  <div class="step visible" id="act3-s0">
+    <p class="prompt">Solve: <strong>18 ÷ 3 = ?</strong></p>
+    <p class="sub-prompt">Step 1: How many should go in each row?</p>
+    <div class="center mt2">
+      <label class="sub-prompt">In each row, put </label>
+      <select class="dropdown-select" id="da1perRow">
+        <option value="">choose...</option>
+        <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+        <option value="8">8</option><option value="9">9</option>
+      </select>
+      <button class="btn btn-sm" onclick="startDrawArray(0)">Build</button>
+    </div>
+    <div class="feedback" id="daFb1a"></div>
+    <div id="da1buildArea" style="display:none">
+      <div class="center mt2"><div id="drawArr1" class="array-grid"></div></div>
+      <div class="center mt1">
+        <button class="btn btn-sm" id="daAddRow1" onclick="addDrawArrayRow(0)">Add Another Row</button>
+      </div>
+      <div class="feedback" id="daFb1"></div>
+    </div>
+    <div class="center" id="daNext1" style="display:none">
+      <p class="sub-prompt">How many rows did you make? That's the answer!</p>
+      <div class="center">
+        <span style="font-size:22px;font-weight:700">18 ÷ 3 = </span>
+        <input class="answer-input" id="daAns1" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('daAns1',6,'daAnsFb1');document.getElementById('daDone1').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="daAnsFb1"></div>
+      <div id="daDone1" style="display:none" class="mt2">
+        <div class="equation-box">18 ÷ 3 = 6</div>
+        <button class="btn mt2" onclick="showStep(3,1)">Next Problem →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="act3-s1">
+    <p class="prompt">Solve: <strong>24 ÷ 6 = ?</strong></p>
+    <p class="sub-prompt">Step 1: How many should go in each row?</p>
+    <div class="center mt2">
+      <label class="sub-prompt">In each row, put </label>
+      <select class="dropdown-select" id="da2perRow">
+        <option value="">choose...</option>
+        <option value="2">2</option><option value="3">3</option><option value="4">4</option>
+        <option value="5">5</option><option value="6">6</option><option value="7">7</option>
+        <option value="8">8</option>
+      </select>
+      <button class="btn btn-sm" onclick="startDrawArray(1)">Build</button>
+    </div>
+    <div class="feedback" id="daFb2a"></div>
+    <div id="da2buildArea" style="display:none">
+      <div class="center mt2"><div id="drawArr2" class="array-grid"></div></div>
+      <div class="center mt1">
+        <button class="btn btn-sm" id="daAddRow2" onclick="addDrawArrayRow(1)">Add Another Row</button>
+      </div>
+      <div class="feedback" id="daFb2"></div>
+    </div>
+    <div class="center" id="daNext2" style="display:none">
+      <p class="sub-prompt">How many rows did you make?</p>
+      <div class="center">
+        <span style="font-size:22px;font-weight:700">24 ÷ 6 = </span>
+        <input class="answer-input" id="daAns2" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('daAns2',4,'daAnsFb2');document.getElementById('daDone2').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="daAnsFb2"></div>
+      <div id="daDone2" style="display:none" class="mt2">
+        <div class="equation-box">24 ÷ 6 = 4</div>
+        <button class="btn mt2" onclick="completeActivity(3)">Continue to Activity 5 →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY 5: Multiply to Divide ============ -->
+<div class="activity" id="act4">
+  <div class="activity-title">
+    <h2>✖️ Multiply to Divide</h2>
+    <div class="ican">I can use a strategy to divide.</div>
+  </div>
+
+  <div class="step visible" id="act4-s0">
+    <p class="prompt">Here are <strong>5 groups of 3</strong>:</p>
+    <div class="groups-area" id="multGroups"></div>
+    <p class="prompt mt2">Fill in the unknown for <em>both</em> equations:</p>
+    <div class="center mt1">
+      <span style="font-size:24px;font-weight:700">5 × </span>
+      <input class="answer-input" id="m1a" type="number" min="0" style="width:60px">
+      <span style="font-size:24px;font-weight:700"> = 15</span>
+      <button class="btn btn-sm" onclick="checkAns('m1a',3,'mFb1a')">Check</button>
+      <div class="feedback" id="mFb1a"></div>
+    </div>
+    <div class="center mt1">
+      <span style="font-size:24px;font-weight:700">15 ÷ 5 = </span>
+      <input class="answer-input" id="m1b" type="number" min="0" style="width:60px">
+      <button class="btn btn-sm" onclick="checkAns('m1b',3,'mFb1b')">Check</button>
+      <div class="feedback" id="mFb1b"></div>
+    </div>
+    <div class="center mt2" id="m1reveal" style="display:none">
+      <p class="sub-prompt">The unknown is <strong>3</strong> in both equations! Multiplication and division are related — they're inverse operations.</p>
+      <button class="btn mt2" onclick="showStep(4,1)">Next →</button>
+    </div>
+  </div>
+
+  <div class="step" id="act4-s1">
+    <p class="prompt">Solve: <strong>32 ÷ 8 = ?</strong></p>
+    <p class="sub-prompt">What multiplication equation can help? Fill in the blanks:</p>
+    <div class="center mt2">
+      <span style="font-size:22px;font-weight:700">8 × </span>
+      <input class="answer-input" id="m2a" type="number" min="0" style="width:60px">
+      <span style="font-size:22px;font-weight:700"> = 32</span>
+      <button class="btn btn-sm" onclick="checkM2()">Check</button>
+    </div>
+    <div class="feedback" id="mFb2"></div>
+    <div class="center mt2" id="m2skip" style="display:none">
+      <p class="sub-prompt">Skip count by 8 to find the answer:</p>
+      <div class="number-line" id="numLine1"></div>
+      <button class="btn mt2" onclick="showStep(4,2)">Next Problem →</button>
+    </div>
+  </div>
+
+  <div class="step" id="act4-s2">
+    <p class="prompt">Solve: <strong>24 ÷ 6 = ?</strong></p>
+    <div class="center mt2">
+      <span style="font-size:22px;font-weight:700">6 × </span>
+      <input class="answer-input" id="m3a" type="number" min="0" style="width:60px">
+      <span style="font-size:22px;font-weight:700"> = 24</span>
+      <button class="btn btn-sm" onclick="checkM3()">Check</button>
+    </div>
+    <div class="feedback" id="mFb3"></div>
+    <div class="center mt2" id="m3skip" style="display:none">
+      <p class="sub-prompt">Skip count by 6:</p>
+      <div class="number-line" id="numLine2"></div>
+      <button class="btn mt2" onclick="completeActivity(4)">Continue to Activity 6 →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ACTIVITY 6: Word Problem Detective ============ -->
+<div class="activity" id="act5">
+  <div class="activity-title">
+    <h2>🔍 Word Problem Detective</h2>
+    <div class="ican">I can solve division word problems.</div>
+  </div>
+
+  <!-- Part A: Size of groups unknown -->
+  <div class="step visible" id="act5-s0">
+    <p class="prompt"><strong>Part A:</strong> "There are <strong>8 pencils</strong> divided equally into <strong>4 groups</strong>. How many pencils are in each group?"</p>
+    <p class="sub-prompt">Let's build a tape diagram step by step!</p>
+
+    <div class="center mt2">
+      <p class="sub-prompt">Step 1: Do we know the total?</p>
+      <button class="btn-choice" style="max-width:200px;text-align:center" onclick="pickChoice(this,true,'wp1fb');document.getElementById('wp1s2').style.display=''">Yes — it's 8</button>
+      <button class="btn-choice" style="max-width:200px;text-align:center" onclick="pickChoice(this,false,'wp1fb')">No</button>
+      <div class="feedback" id="wp1fb"></div>
+    </div>
+
+    <div id="wp1s2" style="display:none" class="mt2">
+      <div class="tape-wrap">
+        <div class="tape" id="wp1tape"><div class="tape-seg" style="opacity:.3">?</div></div>
+        <svg class="tape-bracket" width="100%" height="40" viewBox="0 0 500 40" preserveAspectRatio="none">
+          <line x1="0" y1="2" x2="250" y2="36" stroke="#333" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <line x1="500" y1="2" x2="250" y2="36" stroke="#333" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="tape-total">8</div>
+      </div>
+      <p class="sub-prompt mt2">Step 2: Is 4 the number of groups or the size of each group?</p>
+      <button class="btn-choice" style="max-width:300px" onclick="pickChoice(this,true,'wp2fb');showWp1Tape()">Number of groups</button>
+      <button class="btn-choice" style="max-width:300px" onclick="pickChoice(this,false,'wp2fb')">Size of each group</button>
+      <div class="feedback" id="wp2fb"></div>
+    </div>
+
+    <div id="wp1s3" style="display:none" class="mt2">
+      <p class="sub-prompt">Step 3: We don't know the size of each group. Write a ? in one part.</p>
+      <p class="sub-prompt">Now solve: 8 ÷ 4 = </p>
+      <div class="center">
+        <input class="answer-input" id="wp1ans" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('wp1ans',2,'wp1ansfb');document.getElementById('wp1done').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="wp1ansfb"></div>
+      <div id="wp1done" style="display:none" class="center mt2">
+        <div class="equation-box">8 ÷ 4 = 2</div>
+        <p class="sub-prompt">There are <strong>2 pencils</strong> in each group!</p>
+        <button class="btn mt2" onclick="showStep(5,1)">Part B →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Part B: Number of groups unknown -->
+  <div class="step" id="act5-s1">
+    <p class="prompt"><strong>Part B:</strong> "There are <strong>8 pencils</strong>. There are <strong>4 pencils in each group</strong>. How many groups are there?"</p>
+    <p class="sub-prompt">Build another tape diagram!</p>
+
+    <div class="center mt2">
+      <p class="sub-prompt">Step 1: Do we know the total?</p>
+      <button class="btn-choice" style="max-width:200px;text-align:center" onclick="pickChoice(this,true,'wp3fb');document.getElementById('wp2s2').style.display=''">Yes — it's 8</button>
+      <button class="btn-choice" style="max-width:200px;text-align:center" onclick="pickChoice(this,false,'wp3fb')">No</button>
+      <div class="feedback" id="wp3fb"></div>
+    </div>
+
+    <div id="wp2s2" style="display:none" class="mt2">
+      <div class="tape-wrap">
+        <div class="tape" id="wp2tape"><div class="tape-seg">4</div><div class="tape-seg" style="opacity:.3">?</div></div>
+        <svg class="tape-bracket" width="100%" height="40" viewBox="0 0 500 40" preserveAspectRatio="none">
+          <line x1="0" y1="2" x2="250" y2="36" stroke="#333" stroke-width="3" vector-effect="non-scaling-stroke"/>
+          <line x1="500" y1="2" x2="250" y2="36" stroke="#333" stroke-width="3" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="tape-total">8</div>
+      </div>
+      <p class="sub-prompt mt2">Step 2: Is 4 the number of groups or the size of each group?</p>
+      <button class="btn-choice" style="max-width:300px" onclick="pickChoice(this,false,'wp4fb')">Number of groups</button>
+      <button class="btn-choice" style="max-width:300px" onclick="pickChoice(this,true,'wp4fb');showWp2Tape()">Size of each group</button>
+      <div class="feedback" id="wp4fb"></div>
+    </div>
+
+    <div id="wp2s3" style="display:none" class="mt2">
+      <p class="sub-prompt">Step 3: We don't know the number of groups. Solve: 8 ÷ 4 = </p>
+      <div class="center">
+        <input class="answer-input" id="wp2ans" type="number" min="0">
+        <button class="btn btn-sm" onclick="checkAns('wp2ans',2,'wp2ansfb');document.getElementById('wp2done').style.display=''">Check</button>
+      </div>
+      <div class="feedback" id="wp2ansfb"></div>
+      <div id="wp2done" style="display:none" class="center mt2">
+        <div class="equation-box">8 ÷ 4 = 2</div>
+        <p class="sub-prompt">There are <strong>2 groups</strong>!</p>
+        <p class="sub-prompt mt1">Notice: Both problems used 8 ÷ 4 = 2, but the <strong>unknown was different</strong>!</p>
+        <button class="btn btn-green mt2" onclick="completeActivity(5)">🎉 Finish Lesson!</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Confetti container -->
+<div class="confetti-container" id="confetti"></div>
+
+<script>
+// ============ GLOBAL STATE ============
+let currentActivity = 0;
+const completedActivities = new Set();
+const activityNames = [
+  'Sharing Cookies', 'Draw Equal Groups', 'Build an Array',
+  'Draw Arrays', 'Multiply to Divide', 'Word Problem Detective'
+];
+
+// ============ NAVIGATION ============
+function goToActivity(idx) {
+  if (idx > 0 && !completedActivities.has(idx - 1) && idx !== currentActivity) return;
+  currentActivity = idx;
+  document.querySelectorAll('.activity').forEach((a, i) => a.classList.toggle('visible', i === idx));
+  updateProgress();
+}
+
+function updateProgress() {
+  document.querySelectorAll('.progress-dot').forEach((d, i) => {
+    d.classList.toggle('active', i === currentActivity);
+    d.classList.toggle('completed', completedActivities.has(i));
+  });
+  document.getElementById('progressLabel').textContent = `Activity ${currentActivity + 1}: ${activityNames[currentActivity]}`;
+}
+
+function showStep(act, step) {
+  document.querySelectorAll(`#act${act} .step`).forEach((s, i) => s.classList.toggle('visible', i === step));
+  // Init step content if needed
+  if (act === 0 && step === 1) snapshotPlates();
+  if (act === 1) initGroupsStep(step);
+  if (act === 4 && step === 0) initMultGroups();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function snapshotPlates() {
+  const snapA = document.getElementById('plate1aSnap');
+  const snapB = document.getElementById('plate1bSnap');
+  snapA.innerHTML = document.getElementById('plate1a').innerHTML;
+  snapB.innerHTML = document.getElementById('plate1b').innerHTML;
+}
+
+function completeActivity(idx) {
+  completedActivities.add(idx);
+  fireConfetti();
+  if (idx < 5) {
+    setTimeout(() => goToActivity(idx + 1), 800);
+  } else {
+    updateProgress();
+    // Show completion message
+    const act = document.getElementById('act5');
+    act.innerHTML = `
+      <div class="activity-title"><h2>🎉 Lesson Complete!</h2></div>
+      <div class="center mt3">
+        <p class="prompt">Amazing work! You learned to divide using:</p>
+        <p class="sub-prompt mt1">✅ Equal sharing</p>
+        <p class="sub-prompt">✅ Equal groups pictures</p>
+        <p class="sub-prompt">✅ Arrays</p>
+        <p class="sub-prompt">✅ Multiplication facts</p>
+        <p class="sub-prompt">✅ Tape diagrams for word problems</p>
+        <div class="equation-box mt3">⭐ Division Superstar! ⭐</div>
+      </div>`;
+  }
+}
+
+// ============ PREVENT NEGATIVE NUMBERS ============
+document.addEventListener('input', function(e) {
+  if (e.target.type === 'number' && e.target.value < 0) {
+    e.target.value = 0;
+  }
+});
+document.addEventListener('keydown', function(e) {
+  if (e.target.type === 'number' && (e.key === '-' || e.key === 'e')) {
+    e.preventDefault();
+  }
+});
+
+// ============ ANSWER CHECKING ============
+function checkAns(inputId, correct, fbId) {
+  const input = document.getElementById(inputId);
+  const fb = document.getElementById(fbId);
+  const val = parseInt(input.value);
+  if (val === correct) {
+    input.classList.add('correct');
+    input.classList.remove('wrong');
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback correct';
+    // Check if all answers in step are correct (for multi-question steps)
+    checkAllAnswered();
+  } else {
+    input.classList.add('wrong');
+    input.classList.remove('correct');
+    fb.textContent = 'Try again!';
+    fb.className = 'feedback wrong';
+  }
+}
+
+function checkAllAnswered() {
+  // Activity 0, Step 1: all 3 questions
+  if (['a0q1','a0q2','a0q3'].every(id => document.getElementById(id)?.classList.contains('correct'))) {
+    document.getElementById('act0eq').style.display = '';
+    document.getElementById('act0s1next').style.display = '';
+  }
+  // Activity 4, Step 0: both equations
+  if (['m1a','m1b'].every(id => document.getElementById(id)?.classList.contains('correct'))) {
+    document.getElementById('m1reveal').style.display = '';
+  }
+}
+
+function pickChoice(btn, isCorrect, fbId) {
+  const fb = document.getElementById(fbId);
+  if (isCorrect) {
+    btn.classList.add('selected');
+    fb.textContent = '✓ Correct!';
+    fb.className = 'feedback correct';
+    // Show next section based on context
+    const nextEl = btn.closest('.step')?.querySelector('[id$="next"]');
+    if (fbId === 'act0s2fb') document.getElementById('act0s2next').style.display = '';
+  } else {
+    btn.classList.add('wrong-choice');
+    fb.textContent = 'Not quite — try the other one!';
+    fb.className = 'feedback hint';
+    setTimeout(() => btn.classList.remove('wrong-choice'), 1000);
+  }
+}
+
+// ============ ACTIVITY 1: COOKIES ============
+const cookieState = [{ plates: { a: 0, b: 0 }, total: 8, selected: false }];
+
+function initCookies() {
+  const tray = document.getElementById('cookieTray1');
+  tray.innerHTML = '';
+  for (let i = 0; i < 8; i++) {
+    const c = document.createElement('span');
+    c.className = 'cookie';
+    c.textContent = '🍪';
+    c.dataset.idx = i;
+    c.onclick = () => selectCookie(c);
+    tray.appendChild(c);
+  }
+  cookieState[0].plates = { a: 0, b: 0 };
+  document.getElementById('plate1a').innerHTML = '';
+  document.getElementById('plate1b').innerHTML = '';
+}
+
+let selectedCookie = null;
+function selectCookie(el) {
+  if (selectedCookie) selectedCookie.style.outline = '';
+  selectedCookie = el;
+  el.style.outline = '3px solid #b5642a';
+  el.style.outlineOffset = '2px';
+  document.getElementById('plate1a').classList.add('highlight');
+  document.getElementById('plate1b').classList.add('highlight');
+}
+
+function placeCookie(round, plate) {
+  if (!selectedCookie) return;
+  const plateEl = document.getElementById(`plate1${plate}`);
+  const c = document.createElement('span');
+  c.className = 'cookie on-plate';
+  c.textContent = '🍪';
+  plateEl.appendChild(c);
+  selectedCookie.remove();
+  selectedCookie = null;
+  cookieState[0].plates[plate]++;
+  document.getElementById('plate1a').classList.remove('highlight');
+  document.getElementById('plate1b').classList.remove('highlight');
+
+  const total = cookieState[0].plates.a + cookieState[0].plates.b;
+  const fb = document.getElementById('cookieFb1');
+  if (total === 8) {
+    if (cookieState[0].plates.a === 4 && cookieState[0].plates.b === 4) {
+      fb.textContent = '🎉 You shared them equally!';
+      fb.className = 'feedback correct';
+      document.getElementById('cookieNext1').style.display = '';
+    } else {
+      fb.textContent = 'The plates aren\'t equal. Try to make each plate have the same number!';
+      fb.className = 'feedback hint';
+      // Reset
+      setTimeout(() => {
+        initCookies();
+        fb.textContent = '';
+      }, 2000);
+    }
+  }
+}
+
+// ============ ACTIVITY 2: EQUAL GROUPS (DRAG & DROP) ============
+const groupProblems = [
+  { total: 15, groups: 3, perGroup: 5 },
+  { total: 12, groups: 4, perGroup: 3 },
+  { total: 20, groups: 5, perGroup: 4 }
+];
+const groupDots = [[], [], []];
+let draggedDot = null;
+let dragStep = -1;
+
+function initGroupsStep(step) {
+  const prob = groupProblems[step];
+  // Build dot tray
+  const tray = document.getElementById(`dotTray${step + 1}`);
+  tray.innerHTML = '';
+  for (let i = 0; i < prob.total; i++) {
+    const d = document.createElement('div');
+    d.className = 'drag-dot';
+    d.draggable = true;
+    d.dataset.step = step;
+    d.addEventListener('dragstart', onDotDragStart);
+    d.addEventListener('touchstart', onDotTouchStart, { passive: false });
+    tray.appendChild(d);
+  }
+  // Build group circles
+  const container = document.getElementById(`groups${step + 1}`);
+  container.innerHTML = '';
+  groupDots[step] = [];
+  for (let g = 0; g < prob.groups; g++) {
+    const circle = document.createElement('div');
+    circle.className = 'group-circle';
+    circle.dataset.group = g;
+    circle.dataset.step = step;
+    circle.addEventListener('dragover', onCircleDragOver);
+    circle.addEventListener('dragleave', onCircleDragLeave);
+    circle.addEventListener('drop', onCircleDrop);
+    circle.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+    container.appendChild(circle);
+    groupDots[step][g] = 0;
+  }
+}
+
+function onDotDragStart(e) {
+  draggedDot = e.target;
+  dragStep = parseInt(e.target.dataset.step);
+  e.target.classList.add('dragging');
+  e.dataTransfer.effectAllowed = 'move';
+}
+function onCircleDragOver(e) {
+  e.preventDefault();
+  e.currentTarget.classList.add('drop-hover');
+}
+function onCircleDragLeave(e) {
+  e.currentTarget.classList.remove('drop-hover');
+}
+function onCircleDrop(e) {
+  e.preventDefault();
+  e.currentTarget.classList.remove('drop-hover');
+  if (!draggedDot) return;
+  const step = parseInt(e.currentTarget.dataset.step);
+  const group = parseInt(e.currentTarget.dataset.group);
+  dropDotInGroup(step, group, draggedDot);
+  draggedDot = null;
+}
+
+// Touch support for mobile
+let touchDot = null;
+let touchClone = null;
+function onDotTouchStart(e) {
+  e.preventDefault();
+  touchDot = e.target;
+  dragStep = parseInt(e.target.dataset.step);
+  touchClone = e.target.cloneNode(true);
+  touchClone.style.position = 'fixed';
+  touchClone.style.pointerEvents = 'none';
+  touchClone.style.zIndex = '9999';
+  touchClone.style.opacity = '0.8';
+  document.body.appendChild(touchClone);
+  e.target.classList.add('dragging');
+  document.addEventListener('touchmove', onDotTouchMove, { passive: false });
+  document.addEventListener('touchend', onDotTouchEnd);
+}
+function onDotTouchMove(e) {
+  e.preventDefault();
+  const t = e.touches[0];
+  if (touchClone) {
+    touchClone.style.left = (t.clientX - 12) + 'px';
+    touchClone.style.top = (t.clientY - 12) + 'px';
+  }
+}
+function onDotTouchEnd(e) {
+  document.removeEventListener('touchmove', onDotTouchMove);
+  document.removeEventListener('touchend', onDotTouchEnd);
+  if (touchClone) { touchClone.remove(); touchClone = null; }
+  if (!touchDot) return;
+  const t = e.changedTouches[0];
+  const el = document.elementFromPoint(t.clientX, t.clientY);
+  const circle = el?.closest('.group-circle');
+  if (circle && parseInt(circle.dataset.step) === dragStep) {
+    dropDotInGroup(dragStep, parseInt(circle.dataset.group), touchDot);
+  }
+  touchDot.classList.remove('dragging');
+  touchDot = null;
+}
+
+function dropDotInGroup(step, group, dotEl) {
+  groupDots[step][group]++;
+  const container = document.getElementById(`groups${step + 1}`);
+  const circle = container.children[group];
+  const dot = document.createElement('div');
+  dot.className = 'dot';
+  circle.appendChild(dot);
+  dotEl.remove();
+}
+
+function resetGroups(step) {
+  initGroupsStep(step);
+  document.getElementById(`grpFb${step + 1}`).textContent = '';
+  document.getElementById(`grpNext${step + 1}`).style.display = 'none';
+}
+
+function checkGroups(step) {
+  const prob = groupProblems[step];
+  const fb = document.getElementById(`grpFb${step + 1}`);
+  const totalPlaced = groupDots[step].reduce((a, b) => a + b, 0);
+  const allEqual = groupDots[step].every(d => d === prob.perGroup);
+
+  if (totalPlaced < prob.total) {
+    fb.textContent = `You've placed ${totalPlaced} dots but need ${prob.total}. Drag more from the tray!`;
+    fb.className = 'feedback hint';
+  } else if (!allEqual) {
+    fb.textContent = 'Each group needs the same number of dots. Try again!';
+    fb.className = 'feedback wrong';
+  } else {
+    fb.textContent = '✓ Perfect! Each group has ' + prob.perGroup + ' dots!';
+    fb.className = 'feedback correct';
+    document.getElementById(`grpNext${step + 1}`).style.display = '';
+  }
+}
+
+// ============ ACTIVITY 3: BUILD ARRAY (dropdown) ============
+const buildArrayProbs = [
+  { total: 20, divisor: 5, quotient: 4 },
+  { total: 15, rows: 3, quotient: 5 }
+];
+let arrCols = [0, 0];
+let arrRowCount = [0, 0];
+
+function startBuildArray(idx) {
+  const selectId = idx === 0 ? 'arr1perRow' : 'arr2perRow';
+  const perRow = parseInt(document.getElementById(selectId).value);
+  const fb = document.getElementById(`arrFb${idx + 1}a`);
+
+  if (!perRow) { fb.textContent = 'Please choose a number!'; fb.className = 'feedback hint'; return; }
+
+  if (idx === 0) {
+    // 20 ÷ 5: student must pick 5 per row
+    if (perRow !== 5) {
+      fb.textContent = 'The problem says 20 ÷ 5. Put 5 in each row (the divisor).';
+      fb.className = 'feedback hint';
+      return;
+    }
+  } else {
+    // 15 stickers in 3 rows: student must figure out 5 per row
+    if (perRow !== 5) {
+      fb.textContent = 'Think: 15 stickers in 3 equal rows. What number × 3 = 15?';
+      fb.className = 'feedback hint';
+      return;
+    }
+  }
+
+  fb.textContent = '✓ Good choice!';
+  fb.className = 'feedback correct';
+  arrCols[idx] = perRow;
+  arrRowCount[idx] = 0;
+
+  const grid = document.getElementById(`array${idx + 1}`);
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `repeat(${perRow}, 36px)`;
+  document.getElementById(`arr${idx + 1}buildArea`).style.display = '';
+
+  if (idx === 1) {
+    // For problem 2, auto-build 3 rows since we know rows=3
+    for (let r = 0; r < 3; r++) {
+      arrRowCount[1]++;
+      for (let c = 0; c < perRow; c++) {
+        const cell = document.createElement('div');
+        cell.className = 'array-cell';
+        grid.appendChild(cell);
+      }
+    }
+    document.getElementById('arrFb2').textContent = '✓ 3 rows of 5 = 15!';
+    document.getElementById('arrFb2').className = 'feedback correct';
+    document.getElementById('arrNext2').style.display = '';
+  }
+  // Add first row for problem 1
+  if (idx === 0) addArrayRow(0);
+}
+
+function addArrayRow(idx) {
+  const prob = buildArrayProbs[idx];
+  const grid = document.getElementById(`array${idx + 1}`);
+  arrRowCount[idx]++;
+  for (let c = 0; c < arrCols[idx]; c++) {
+    const cell = document.createElement('div');
+    cell.className = 'array-cell';
+    grid.appendChild(cell);
+  }
+  const currentTotal = arrRowCount[idx] * arrCols[idx];
+  const fb = document.getElementById(`arrFb${idx + 1}`);
+  fb.textContent = `Row ${arrRowCount[idx]} added. Total so far: ${currentTotal}`;
+  fb.className = 'feedback hint';
+
+  if (currentTotal >= prob.total) {
+    document.getElementById(`addRow${idx + 1}`).disabled = true;
+    fb.textContent = `✓ You reached ${prob.total}!`;
+    fb.className = 'feedback correct';
+    document.getElementById(`arrNext${idx + 1}`).style.display = '';
+  }
+}
+
+// ============ ACTIVITY 4: DRAW ARRAYS (dropdown) ============
+const drawArrayProbs = [
+  { total: 18, divisor: 3, quotient: 6 },
+  { total: 24, divisor: 6, quotient: 4 }
+];
+let daCols = [0, 0];
+let daRowCount = [0, 0];
+
+function startDrawArray(idx) {
+  const prob = drawArrayProbs[idx];
+  const perRow = parseInt(document.getElementById(`da${idx + 1}perRow`).value);
+  const fb = document.getElementById(`daFb${idx + 1}a`);
+
+  if (!perRow) { fb.textContent = 'Please choose a number!'; fb.className = 'feedback hint'; return; }
+
+  // The divisor should be one dimension — the per-row choice
+  if (perRow !== prob.divisor) {
+    fb.textContent = `The problem says ${prob.total} ÷ ${prob.divisor}. Put ${prob.divisor} in each row.`;
+    fb.className = 'feedback hint';
+    return;
+  }
+
+  fb.textContent = '✓ Good choice!';
+  fb.className = 'feedback correct';
+  daCols[idx] = perRow;
+  daRowCount[idx] = 0;
+
+  const grid = document.getElementById(`drawArr${idx + 1}`);
+  grid.innerHTML = '';
+  grid.style.gridTemplateColumns = `repeat(${perRow}, 32px)`;
+  document.getElementById(`da${idx + 1}buildArea`).style.display = '';
+  addDrawArrayRow(idx);
+}
+
+function addDrawArrayRow(idx) {
+  const prob = drawArrayProbs[idx];
+  const grid = document.getElementById(`drawArr${idx + 1}`);
+  daRowCount[idx]++;
+  for (let c = 0; c < daCols[idx]; c++) {
+    const cell = document.createElement('div');
+    cell.className = 'array-cell';
+    grid.appendChild(cell);
+  }
+  const currentTotal = daRowCount[idx] * daCols[idx];
+  const fb = document.getElementById(`daFb${idx + 1}`);
+  fb.textContent = `Row ${daRowCount[idx]} added. Total so far: ${currentTotal}`;
+  fb.className = 'feedback hint';
+
+  if (currentTotal >= prob.total) {
+    document.getElementById(`daAddRow${idx + 1}`).disabled = true;
+    fb.textContent = `✓ You reached ${prob.total}! Count your rows.`;
+    fb.className = 'feedback correct';
+    document.getElementById(`daNext${idx + 1}`).style.display = '';
+  }
+}
+
+// ============ ACTIVITY 5: MULTIPLY TO DIVIDE ============
+function initMultGroups() {
+  const container = document.getElementById('multGroups');
+  if (container.children.length > 0) return;
+  for (let g = 0; g < 5; g++) {
+    const circle = document.createElement('div');
+    circle.className = 'group-circle';
+    circle.style.width = '80px';
+    circle.style.height = '80px';
+    circle.style.cursor = 'default';
+    for (let d = 0; d < 3; d++) {
+      const dot = document.createElement('div');
+      dot.className = 'dot';
+      circle.appendChild(dot);
+    }
+    container.appendChild(circle);
+  }
+}
+
+function checkM2() {
+  const val = parseInt(document.getElementById('m2a').value);
+  const fb = document.getElementById('mFb2');
+  if (val === 4) {
+    document.getElementById('m2a').classList.add('correct');
+    fb.textContent = '✓ Correct! 8 × 4 = 32';
+    fb.className = 'feedback correct';
+    document.getElementById('m2skip').style.display = '';
+    buildNumberLine('numLine1', 8, 4, 32);
+  } else {
+    document.getElementById('m2a').classList.add('wrong');
+    fb.textContent = 'Skip count by 8: 8, 16, 24, 32. How many jumps?';
+    fb.className = 'feedback hint';
+    setTimeout(() => document.getElementById('m2a').classList.remove('wrong'), 1000);
+  }
+}
+
+function checkM3() {
+  const val = parseInt(document.getElementById('m3a').value);
+  const fb = document.getElementById('mFb3');
+  if (val === 4) {
+    document.getElementById('m3a').classList.add('correct');
+    fb.textContent = '✓ Correct! 6 × 4 = 24';
+    fb.className = 'feedback correct';
+    document.getElementById('m3skip').style.display = '';
+    buildNumberLine('numLine2', 6, 4, 24);
+  } else {
+    document.getElementById('m3a').classList.add('wrong');
+    fb.textContent = 'Skip count by 6: 6, 12, 18, 24. How many jumps?';
+    fb.className = 'feedback hint';
+    setTimeout(() => document.getElementById('m3a').classList.remove('wrong'), 1000);
+  }
+}
+
+function buildNumberLine(containerId, skip, jumps, total) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  for (let i = 0; i <= total; i += skip) {
+    if (i > 0) {
+      const arrow = document.createElement('div');
+      arrow.textContent = '→';
+      arrow.style.cssText = 'font-size:20px;color:#b5642a;margin:0 2px;align-self:center';
+      container.appendChild(arrow);
+    }
+    const tick = document.createElement('div');
+    tick.className = 'nl-tick';
+    const num = document.createElement('div');
+    num.className = 'nl-num active';
+    num.textContent = i === 0 ? '0' : i;
+    tick.appendChild(num);
+    container.appendChild(tick);
+  }
+}
+
+// ============ ACTIVITY 6: TAPE DIAGRAMS ============
+function showWp1Tape() {
+  const tape = document.getElementById('wp1tape');
+  tape.innerHTML = '';
+  for (let i = 0; i < 4; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'tape-seg';
+    seg.textContent = i === 0 ? '?' : '';
+    tape.appendChild(seg);
+  }
+  document.getElementById('wp1s3').style.display = '';
+}
+
+function showWp2Tape() {
+  const tape = document.getElementById('wp2tape');
+  tape.innerHTML = '';
+  for (let i = 0; i < 2; i++) {
+    const seg = document.createElement('div');
+    seg.className = 'tape-seg';
+    seg.textContent = '4';
+    tape.appendChild(seg);
+  }
+  document.getElementById('wp2s3').style.display = '';
+}
+
+// ============ CONFETTI ============
+function fireConfetti() {
+  const container = document.getElementById('confetti');
+  const colors = ['#e74c3c', '#3498db', '#2ecc71', '#f39c12', '#9b59b6', '#e67e22', '#1abc9c'];
+  for (let i = 0; i < 60; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.style.animationDelay = Math.random() * 0.5 + 's';
+    piece.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+    piece.style.width = (6 + Math.random() * 8) + 'px';
+    piece.style.height = (6 + Math.random() * 8) + 'px';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.innerHTML = '', 3000);
+}
+
+// ============ INIT ============
+initCookies();
+initGroupsStep(0);
+initMultGroups();
+updateProgress();
+</script>
+
+</body>
+</html>
